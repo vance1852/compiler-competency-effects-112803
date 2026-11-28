@@ -1,0 +1,87 @@
+{
+  "resources": [
+    [
+      "r1",
+      "demo",
+      "shared"
+    ],
+    [
+      "r2",
+      "witness",
+      "affine"
+    ]
+  ],
+  "lessons": [
+    {
+      "id": "L1",
+      "revision": 1,
+      "branch": "assisted"
+    },
+    {
+      "id": "L2",
+      "revision": 2,
+      "requires": [
+        "independent"
+      ]
+    }
+  ],
+  "trace": [
+    [
+      "borrow",
+      "r2",
+      "L1"
+    ],
+    [
+      "transfer_requested",
+      "L1",
+      "L2"
+    ],
+    [
+      "consume",
+      "r2",
+      "checked"
+    ],
+    [
+      "return_late",
+      "r2",
+      "L1"
+    ]
+  ],
+  "control": [
+    [
+      "share",
+      "r1",
+      "L2"
+    ],
+    [
+      "award",
+      "L0",
+      "r9"
+    ]
+  ],
+  "teacher_forms": [
+    {
+      "class": "L1",
+      "op": "approve",
+      "credential": "r2",
+      "skill": "independent",
+      "separate_from": [
+        "repeat"
+      ]
+    },
+    {
+      "class": "L2",
+      "op": "advance",
+      "requires": [
+        "independent",
+        "demo"
+      ]
+    },
+    {
+      "class": "L2",
+      "op": "approve",
+      "credential": "r2",
+      "skill": "repeat"
+    }
+  ]
+}

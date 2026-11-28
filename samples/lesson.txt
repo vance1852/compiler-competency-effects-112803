@@ -1,0 +1,6 @@
+resource demo : shared
+resource witness : affine
+lesson review(witness) = borrow witness; observe demo; return witness
+if assisted then review(witness) else consume witness in checked
+award independent requires checked
+transfer lesson to next_class
