@@ -1,0 +1,26 @@
+# 虚构社区带教演练：迁移适应课程（仅用于凭据使用演练）
+resource 示范手册 : shared
+resource 观摩录像 : borrowable
+resource 独立签认单 : affine
+
+lesson 观摩课(观摩录像) {
+  borrow 观摩录像 scope
+  observe 观摩录像
+  copy 示范手册
+  return 观摩录像
+}
+
+lesson 独立操作(独立签认单) {
+  borrow 独立签认单
+  return 独立签认单
+  consume 独立签认单 in 适应考核
+}
+
+call 观摩课(观摩录像)
+if assisted then {
+  call 独立操作(独立签认单)
+} else {
+  observe 观摩录像
+}
+award 迁移适应能力 requires 适应考核
+transfer lesson to 康复二站

@@ -1,0 +1,34 @@
+{
+  "resources": [
+    ["r101", "示范手册", "shared"],
+    ["r102", "观摩录像", "borrowable"],
+    ["r103", "独立签认单", "affine"],
+    ["r104", "独立签认单", "affine"]
+  ],
+  "lessons": [
+    {"id": "L10", "revision": 3, "branch": "assisted"},
+    {"id": "L20", "revision": 1, "requires": ["迁移适应能力"]}
+  ],
+  "trace": [
+    ["borrow", "r102", "L10"],
+    ["observe", "r102", "L10"],
+    ["disconnect"],
+    ["return", "r102", "L10"],
+    ["reconnect"],
+    ["borrow", "r103", "L10"],
+    ["return", "r103"],
+    ["consume", "r103", "适应考核"],
+    ["return_late", "r103", "L10"],
+    ["reclaim", "r104", "指导教师甲"],
+    ["renew", "r104", "下一练习段"]
+  ],
+  "control": [
+    ["share", "r101", "L20"],
+    ["award", "L00", "r900"]
+  ],
+  "teacher_forms": [
+    {"class": "L10", "op": "approve", "credential": "r103", "skill": "迁移适应能力", "separate_from": ["重复考核"]},
+    {"class": "L20", "op": "advance", "requires": ["迁移适应能力", "示范手册"]},
+    {"class": "L20", "op": "approve", "credential": "r103", "skill": "重复考核"}
+  ]
+}

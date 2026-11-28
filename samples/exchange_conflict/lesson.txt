@@ -1,0 +1,17 @@
+# 虚构演练：含凭据冲突的问题课程，用于验证编译器诊断
+resource 流程卡 : shared
+resource 签认单 : affine
+
+lesson 课段甲(签认单) {
+  borrow 签认单
+  if assisted then {
+    return 签认单
+    consume 签认单 in 主考核
+  } else {
+    return 签认单
+  }
+}
+
+call 课段甲(签认单)
+consume 签认单 in 复核考核
+award 综合能力 requires 主考核, 复核考核

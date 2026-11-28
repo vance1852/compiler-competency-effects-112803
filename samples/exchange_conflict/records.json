@@ -1,0 +1,19 @@
+{
+  "resources": [
+    ["r201", "流程卡", "shared"],
+    ["r202", "签认单", "affine"]
+  ],
+  "lessons": [
+    {"id": "L30", "revision": 1, "branch": "assisted"}
+  ],
+  "trace": [
+    ["borrow", "r202", "L30"],
+    ["return", "r202"],
+    ["consume", "r202", "主考核"],
+    ["consume", "r202", "复核考核"]
+  ],
+  "control": [],
+  "teacher_forms": [
+    {"class": "L30", "op": "approve", "credential": "r202", "skill": "综合能力"}
+  ]
+}
